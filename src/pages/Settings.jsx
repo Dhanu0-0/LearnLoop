@@ -35,7 +35,7 @@ export default function Settings() {
 
       <section className="setting">
         <h2>Reading</h2>
-        <Choice legend="Theme" name="theme" value={prefs.theme} options={[['light', 'Light'], ['dark', 'Dark']]} />
+        <p className="hint">LearnLoop uses a clean black and white theme.</p>
         <Choice legend="Lesson text size" name="textSize" value={prefs.textSize} options={[['small', 'Small'], ['medium', 'Medium'], ['large', 'Large']]} />
       </section>
 

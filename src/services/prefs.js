@@ -5,7 +5,7 @@ const listeners = new Set();
 
 function read() {
   try {
-    return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY)) };
+    return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY)), theme: 'light' };
   } catch {
     return DEFAULTS;
   }
@@ -22,7 +22,7 @@ apply();
 export const getPrefs = () => prefs;
 
 export function setPrefs(patch) {
-  prefs = { ...prefs, ...patch };
+  prefs = { ...prefs, ...patch, theme: 'light' };
   try {
     localStorage.setItem(KEY, JSON.stringify(prefs));
   } catch {

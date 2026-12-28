@@ -50,11 +50,11 @@ export default function Login() {
     <main className="auth-page">
       <section className="auth-showcase"><div className="auth-orbit auth-orbit-a" /><div className="auth-orbit auth-orbit-b" /><Link to="/" className="auth-brand"><Mark size={34} /><span>Learn<b>Loop</b></span></Link><div className="auth-art"><img src="/agents/pomo.svg" alt="" /><img src="/agents/buki.svg" alt="" /><img src="/agents/byte.svg" alt="" /></div><div className="auth-showcase-copy"><p className="welcome-kicker"><span /> YOUR NEXT CHAPTER STARTS HERE</p><h1>Keep your curiosity<br /><em>in motion.</em></h1><p>Pick up your courses, track your growth, and get a little help from your study crew.</p></div><p className="auth-showcase-foot"><ShieldCheck size={15} /> Your learning progress stays on this device.</p></section>
       <section className="auth-form-side"><Link className="auth-back" to="/"><ArrowLeft size={16} /> Back to LearnLoop</Link><div className="auth-form-wrap"><span className="auth-spark"><Sparkles size={18} /></span><p className="eyebrow">WELCOME BACK</p><h2>Log in to your dashboard</h2><p className="muted">Sign in with Google, or continue as a guest to get started.</p>
-        {GOOGLE_CLIENT_ID ? <div className={`google-action ${busy ? 'is-busy' : ''}`} aria-busy={busy}><div ref={googleRef} />{busy && <span className="google-busy">Signing you in…</span>}</div> : <div className="google-unavailable"><span>G</span><div><strong>Google sign-in setup needed</strong><small>Add your Google OAuth client ID to Vercel to enable account sign-in.</small></div></div>}
+        {GOOGLE_CLIENT_ID ? <div className={`google-action ${busy ? 'is-busy' : ''}`} aria-busy={busy}><div ref={googleRef} />{busy && <span className="google-busy">Signing you in…</span>}</div> : <div className="google-preview" aria-label="Google sign-in preview"><span className="google-g" aria-hidden="true">G</span><span>Continue with Google</span><small>Preview</small></div>}
         {error && <p className="auth-error" role="alert">{error}</p>}
         <div className="auth-divider"><span /> OR <span /></div>
         <button type="button" className="guest-button" onClick={continueAsGuest}>Continue as guest <ArrowRight size={17} /></button>
-        <p className="auth-note">Guest progress is saved on this browser. You can sign in with Google later.</p>
+        <p className="auth-note">Google account sign-in will be connected later. Guest progress is saved on this browser.</p>
       </div><p className="auth-privacy">By continuing, you agree to use LearnLoop for learning. <span>Built for steady progress.</span></p></section>
     </main>
   );

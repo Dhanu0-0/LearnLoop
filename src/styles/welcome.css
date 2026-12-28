@@ -106,3 +106,50 @@ html { scroll-behavior: smooth; }
 
 .logout-mobile { display: none; }
 @media (max-width: 767px) { .logout-mobile { display: inline-grid; } }
+
+/* Black and white product finish. The study crew illustrations keep their own color. */
+.public-hero { color: #111; background: radial-gradient(ellipse at 78% 37%, #f2f2f2, transparent 44%), linear-gradient(135deg, #fff, #f5f5f5); box-shadow: 0 22px 60px rgb(0 0 0 / .08); }
+.public-hero::before { opacity: .42; background-image: linear-gradient(rgb(0 0 0 / .06) 1px, transparent 1px), linear-gradient(90deg, rgb(0 0 0 / .06) 1px, transparent 1px); }
+.public-hero::after { background: linear-gradient(90deg, transparent, rgb(0 0 0 / .035), transparent); }
+.public-brand, .public-brand b { color: #111; }
+.public-promise, .public-login-note, .public-foot, .crew-note { color: #666; }
+.public-promise i, .crew-note-dot { background: #222; box-shadow: 0 0 10px rgb(0 0 0 / .22); }
+.public-eyebrow, .public-copy h1 em { color: #222; }
+.public-lead { color: #555; }
+.public-login, .welcome-launch { background: #111; color: #fff; box-shadow: 0 7px 17px rgb(0 0 0 / .15); }
+.public-login:hover, .welcome-launch:hover { background: #333; }
+.public-benefits > div > svg { color: #222; }
+.public-benefits small, .public-benefits > p { color: #666; }
+.public-benefits > p strong { color: #111; }
+.public-footer { border-color: #ddd; }
+.auth-page { background: #fff; }
+.auth-showcase { color: #111; background: radial-gradient(ellipse at 67% 51%, rgb(0 0 0 / .045), transparent 48%), linear-gradient(142deg, #fff, #f3f3f3); }
+.auth-showcase::after { opacity: .48; background-image: linear-gradient(rgb(0 0 0 / .055) 1px, transparent 1px), linear-gradient(90deg, rgb(0 0 0 / .055) 1px, transparent 1px); }
+.auth-brand, .auth-brand b { color: #111; }
+.auth-showcase-copy h1 em { color: #333; }
+.auth-showcase-copy > p:last-child, .auth-showcase-foot, .auth-back { color: #555; }
+.auth-showcase-foot svg { color: #222; }
+.auth-orbit { border-color: rgb(0 0 0 / .14); }.auth-orbit-b { border-color: rgb(0 0 0 / .08); }
+.auth-spark { border-color: #ddd; background: #f4f4f4; color: #111; }
+.auth-form-wrap { margin: 8vh auto auto; padding: 16px 0 30px; }
+.auth-form-wrap .eyebrow { color: #666; }
+.auth-form-wrap h2 { color: #111; }
+.google-preview { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; border: 1px solid #cfcfcf; border-radius: 8px; background: #fff; color: #222; font-size: 14px; font-weight: 600; }
+.google-g { font-size: 19px; font-weight: 750; color: #444; }
+.google-preview small { padding: 2px 6px; border: 1px solid #ddd; border-radius: 5px; color: #666; font-size: 9px; font-weight: 650; text-transform: uppercase; letter-spacing: .06em; }
+.guest-button { border-color: #111; background: #111; color: #fff; }.guest-button:hover { border-color: #333; background: #333; color: #fff; }
+.auth-divider span { background: #ddd; }.auth-note, .auth-privacy { color: #666; }
+.startup-screen { color: #111; background: radial-gradient(ellipse at 50% 44%, #eee 0, #f7f7f7 42%, #fff 78%); }
+.startup-card p, .startup-caption { color: #555; }.startup-orbit { border-color: rgb(0 0 0 / .22); }.startup-progress { background: #e5e5e5; }.startup-progress span { background: linear-gradient(90deg, #111, #777); box-shadow: 0 0 12px rgb(0 0 0 / .18); }
+.insight-heading .eyebrow, .accuracy-copy small, .crew-panel-head .eyebrow, .crew-message > span { color: #444; }
+.bar-track span { background: #ddd; }.bar-track span.has-value { background: linear-gradient(180deg, #777, #111); box-shadow: none; }
+.accuracy-progress { stroke: #111; }
+.crew-stage { background: linear-gradient(130deg, #f6f6f6, #eee); }.crew-stage-glow, .crew-stage-blue .crew-stage-glow, .crew-stage-sun .crew-stage-glow { background: rgb(0 0 0 / .08); }
+.crew-choices { align-items: stretch; }
+.crew-choice { border-color: #e3e3e3; background: #fff; color: #333; }
+.crew-choice:hover, .crew-choice.active { border-color: #111; background: #f2f2f2; color: #111; }
+.crew-choice img { width: 46px; height: 46px; object-fit: contain; }
+.crew-choice span { color: #111; }
+.crew-choice small { color: #666; }
+.crew-action-button { background: #111; color: #fff; }.crew-action-button:hover { background: #333; }
+.focus-clock.ticking { color: #111; }.crew-reset:hover { color: #111; border-color: #777; }
