@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, LoaderCircle } from 'lucide-react';
+import Mark from '../brand/Mark.jsx';
 
 export function PageHeader({ title, description, children }) {
   return (
@@ -14,7 +15,18 @@ export function PageHeader({ title, description, children }) {
   );
 }
 
-export function Loading({ label = 'Loading' }) {
+export function Loading({ label = 'Loading', fullScreen = false }) {
+  if (fullScreen) return (
+    <main className="startup-screen" aria-live="polite">
+      <div className="startup-card">
+        <Mark size={58} />
+        <span className="startup-orbit" aria-hidden="true" />
+        <h1>LearnLoop</h1>
+        <p>{label}</p>
+        <LoaderCircle size={22} className="spin startup-spinner" aria-hidden="true" />
+      </div>
+    </main>
+  );
   return (
     <p className="loading" role="status">
       <LoaderCircle size={18} className="spin" aria-hidden="true" />

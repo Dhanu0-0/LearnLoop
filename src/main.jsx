@@ -6,6 +6,7 @@ import '@fontsource-variable/jetbrains-mono';
 import './styles/base.css';
 import './styles/layout.css';
 import './styles/pages.css';
+import './styles/welcome.css';
 import './styles/effects.css';
 import './services/prefs.js';
 import { recoverDownloads } from './services/offline.js';

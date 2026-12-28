@@ -5,6 +5,7 @@ import { ErrorState, Loading } from '../components/ui/index.jsx';
 import { useAsync } from '../hooks/index.js';
 import { loadCatalog } from '../services/catalog.js';
 import Dashboard from '../pages/Dashboard.jsx';
+import Welcome from '../pages/Welcome.jsx';
 import Explore from '../pages/Explore.jsx';
 import MyLearning from '../pages/MyLearning.jsx';
 import CourseDetails from '../pages/CourseDetails.jsx';
@@ -33,17 +34,18 @@ export default function App() {
   const catalog = useAsync(loadCatalog, []);
   const { pathname } = useLocation();
 
+  if (catalog.loading) return <Loading label="Preparing your learning space" fullScreen />;
+
   return (
     <AppLayout>
-      {catalog.loading ? (
-        <Loading label="Loading courses" />
-      ) : catalog.error ? (
+      {catalog.error ? (
         <ErrorState title="Courses could not be loaded" message="Connect to the internet once so LearnLoop can save the course list on this device." onRetry={catalog.retry} />
       ) : (
         <CatalogContext.Provider value={catalog.data}>
           <ErrorBoundary key={pathname}>
             <Routes>
-              <Route path="/" element={<Dashboard />} />
+              <Route path="/" element={<Welcome />} />
+              <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/explore" element={<Explore />} />
               <Route path="/learning" element={<MyLearning />} />
               <Route path="/courses/:courseId" element={<CourseDetails />} />

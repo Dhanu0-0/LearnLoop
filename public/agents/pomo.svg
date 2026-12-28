@@ -1,0 +1,118 @@
+<svg class="agent-float" viewBox="0 0 200 200">
+
+<defs>
+  <linearGradient id="pBody" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#fff1a8"/>
+    <stop offset=".5" stop-color="#ffc94f"/>
+    <stop offset="1" stop-color="#ed9130"/>
+  </linearGradient>
+
+  <linearGradient id="pScreen" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#fff8d7"/>
+    <stop offset="1" stop-color="#ffdf89"/>
+  </linearGradient>
+
+  <linearGradient id="pMetal" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#fff"/>
+    <stop offset="1" stop-color="#c8b4e9"/>
+  </linearGradient>
+
+  <filter id="pShadow">
+    <feGaussianBlur stdDeviation="3"/>
+  </filter>
+</defs>
+
+<!-- Ground shadow -->
+<ellipse cx="100" cy="182" rx="49" ry="7"
+ fill="#d6b9a0" opacity=".35"/>
+
+<!-- Headphone band -->
+<path d="M45 94 Q38 24 100 25 Q162 24 155 94"
+ fill="none" stroke="#7b4d31" stroke-width="13"
+ stroke-linecap="round"/>
+
+<path d="M45 91 Q41 29 100 30 Q159 29 155 91"
+ fill="none" stroke="#ffd96e" stroke-width="6"
+ stroke-linecap="round"/>
+
+<!-- Headphone pads -->
+<rect x="34" y="76" width="22" height="45" rx="10"
+ fill="#9a6039" stroke="#633e30" stroke-width="4"/>
+
+<rect x="144" y="76" width="22" height="45" rx="10"
+ fill="#9a6039" stroke="#633e30" stroke-width="4"/>
+
+<!-- Timer body -->
+<rect x="47" y="54" width="106" height="112" rx="34"
+ fill="url(#pBody)" stroke="#79502e" stroke-width="4"/>
+
+<!-- Top metal button -->
+<rect x="87" y="39" width="26" height="17" rx="6"
+ fill="url(#pMetal)" stroke="#79502e" stroke-width="3"/>
+
+<rect x="94" y="30" width="12" height="12" rx="4"
+ fill="#e8a83e" stroke="#79502e" stroke-width="3"/>
+
+<!-- Screen -->
+<rect x="61" y="72" width="78" height="61" rx="19"
+ fill="url(#pScreen)" stroke="#b87936" stroke-width="3"/>
+
+<!-- Screen shine -->
+<path d="M70 81 Q78 75 91 79"
+ fill="none" stroke="#fff" stroke-width="5"
+ stroke-linecap="round" opacity=".8"/>
+
+<!-- Eyes -->
+<ellipse class="eye" cx="84" cy="99" rx="5" ry="8"
+ fill="#513a34"/>
+
+<ellipse class="eye" cx="116" cy="99" rx="5" ry="8"
+ fill="#513a34"/>
+
+<circle cx="86" cy="96" r="2" fill="white"/>
+<circle cx="118" cy="96" r="2" fill="white"/>
+
+<!-- Smile -->
+<path d="M89 113 Q100 123 111 113"
+ fill="none" stroke="#a45e43" stroke-width="3"
+ stroke-linecap="round"/>
+
+<!-- Cheeks -->
+<ellipse cx="72" cy="109" rx="7" ry="4"
+ fill="#ff9a81" opacity=".7"/>
+
+<ellipse cx="128" cy="109" rx="7" ry="4"
+ fill="#ff9a81" opacity=".7"/>
+
+<!-- Arms -->
+<path d="M48 112 Q30 111 25 132"
+ fill="none" stroke="#79502e" stroke-width="8"
+ stroke-linecap="round"/>
+
+<path d="M152 112 Q170 111 175 132"
+ fill="none" stroke="#79502e" stroke-width="8"
+ stroke-linecap="round"/>
+
+<!-- Hands -->
+<circle cx="24" cy="134" r="9" fill="#ffd16a"
+ stroke="#79502e" stroke-width="3"/>
+
+<circle cx="176" cy="134" r="9" fill="#ffd16a"
+ stroke="#79502e" stroke-width="3"/>
+
+<!-- Legs -->
+<path d="M76 165 L70 177 M124 165 L130 177"
+ stroke="#79502e" stroke-width="8" stroke-linecap="round"/>
+
+<!-- Shoes -->
+<ellipse cx="66" cy="179" rx="15" ry="7"
+ fill="#fff0cf" stroke="#79502e" stroke-width="3"/>
+
+<ellipse cx="134" cy="179" rx="15" ry="7"
+ fill="#fff0cf" stroke="#79502e" stroke-width="3"/>
+
+<!-- Decorative star -->
+<path d="M164 39 L168 49 L178 53 L168 57 L164 67 L160 57 L150 53 L160 49Z"
+ fill="#ffd15e"/>
+
+<style>svg{overflow:visible}.agent-float{transform-box:fill-box;transform-origin:center;animation:agent-float 3.4s ease-in-out infinite}.eye{transform-box:fill-box;transform-origin:center;animation:agent-blink 4.4s infinite}@keyframes agent-float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}@keyframes agent-blink{0%,46%,52%,100%{transform:scaleY(1)}49%{transform:scaleY(.12)}}</style></svg>

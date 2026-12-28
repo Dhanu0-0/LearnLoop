@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useCatalog } from '../app/App.jsx';
@@ -9,6 +10,9 @@ import { Loading, Progress } from '../components/ui/index.jsx';
 
 export default function Dashboard() {
   const courses = useCatalog();
+  const [companion] = useState(() => {
+    try { return ({ pomo: 'Pomo', buki: 'Buki', byte: 'Byte' })[sessionStorage.getItem('learnloop-agent')] || ''; } catch { return ''; }
+  });
   const data = useStores('progress', 'attempts', 'drafts', 'downloads');
   if (!data) return <Loading />;
   if (data.error) throw data.error;
@@ -38,6 +42,7 @@ export default function Dashboard() {
         <p className="eyebrow">{new Intl.DateTimeFormat(undefined, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())}</p>
         <h1>{progress.length ? 'Welcome back' : 'Welcome to LearnLoop'}</h1>
         <p>{progress.length ? 'Pick up where you stopped.' : 'Choose a course, download it and study with or without a connection.'}</p>
+        {companion && <p className="dashboard-companion">{companion} is here to help you keep your momentum.</p>}
       </header>
       <Stats
         completed={progress.filter((item) => item.completed).length}

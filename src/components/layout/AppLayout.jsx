@@ -7,7 +7,7 @@ import Mark from '../brand/Mark.jsx';
 import { useServiceWorker } from '../../hooks/useServiceWorker.js';
 
 const NAV = [
-  { to: '/', label: 'Home', icon: House, end: true },
+  { to: '/dashboard', label: 'Dashboard', icon: House, end: true },
   { to: '/explore', label: 'Explore Courses', short: 'Explore', icon: Compass },
   { to: '/learning', label: 'My Learning', icon: BookOpen },
   { to: '/downloads', label: 'Downloads', icon: Download },

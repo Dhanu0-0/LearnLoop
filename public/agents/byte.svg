@@ -1,0 +1,102 @@
+<svg class="agent-float" viewBox="0 0 200 200">
+
+<defs>
+  <linearGradient id="vBody" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#ffffff"/>
+    <stop offset=".55" stop-color="#d9e6ff"/>
+    <stop offset="1" stop-color="#94aef2"/>
+  </linearGradient>
+
+  <linearGradient id="vScreen" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#283d65"/>
+    <stop offset="1" stop-color="#101b38"/>
+  </linearGradient>
+
+  <linearGradient id="vBlue" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#8be7ff"/>
+    <stop offset="1" stop-color="#5889f5"/>
+  </linearGradient>
+</defs>
+
+<ellipse cx="100" cy="183" rx="48" ry="7"
+ fill="#b6c9ed" opacity=".5"/>
+
+<!-- Antenna -->
+<path d="M100 34 L100 20"
+ stroke="#526a9b" stroke-width="5" stroke-linecap="round"/>
+
+<circle cx="100" cy="15" r="9"
+ fill="url(#vBlue)" stroke="#526a9b" stroke-width="3"/>
+
+<!-- Side antenna -->
+<path d="M48 75 L29 65 M152 75 L171 65"
+ stroke="#526a9b" stroke-width="5" stroke-linecap="round"/>
+
+<circle cx="26" cy="63" r="8" fill="#82dfff"
+ stroke="#526a9b" stroke-width="3"/>
+
+<circle cx="174" cy="63" r="8" fill="#82dfff"
+ stroke="#526a9b" stroke-width="3"/>
+
+<!-- Robot body -->
+<rect x="43" y="42" width="114" height="120" rx="35"
+ fill="url(#vBody)" stroke="#526a9b" stroke-width="4"/>
+
+<!-- Screen -->
+<rect x="55" y="57" width="90" height="79" rx="25"
+ fill="url(#vScreen)" stroke="#526a9b" stroke-width="3"/>
+
+<!-- Screen reflections -->
+<path d="M67 66 Q78 60 93 65"
+ stroke="#ffffff" stroke-width="4"
+ opacity=".25" fill="none" stroke-linecap="round"/>
+
+<!-- Digital eyes -->
+<ellipse cx="81" cy="88" rx="8" ry="11"
+ fill="#82eaff" class="eye"/>
+
+<ellipse cx="119" cy="88" rx="8" ry="11"
+ fill="#82eaff" class="eye"/>
+
+<circle cx="84" cy="85" r="3" fill="white"/>
+<circle cx="122" cy="85" r="3" fill="white"/>
+
+<!-- Smile -->
+<path d="M84 110 Q100 124 116 110"
+ stroke="#82eaff" stroke-width="4"
+ fill="none" stroke-linecap="round"/>
+
+<!-- Arms -->
+<path d="M43 104 Q24 113 28 135"
+ stroke="#526a9b" stroke-width="9"
+ stroke-linecap="round"/>
+
+<path d="M157 104 Q176 113 172 135"
+ stroke="#526a9b" stroke-width="9"
+ stroke-linecap="round"/>
+
+<!-- Hands -->
+<circle cx="27" cy="137" r="10"
+ fill="#a8c4ff" stroke="#526a9b" stroke-width="3"/>
+
+<circle cx="173" cy="137" r="10"
+ fill="#a8c4ff" stroke="#526a9b" stroke-width="3"/>
+
+<!-- Legs -->
+<path d="M77 160 L72 177 M123 160 L128 177"
+ stroke="#526a9b" stroke-width="9" stroke-linecap="round"/>
+
+<ellipse cx="67" cy="179" rx="16" ry="7"
+ fill="#82a7fa" stroke="#526a9b" stroke-width="3"/>
+
+<ellipse cx="133" cy="179" rx="16" ry="7"
+ fill="#82a7fa" stroke="#526a9b" stroke-width="3"/>
+
+<!-- Floating sparkles -->
+<path d="M164 25 L168 35 L178 39 L168 43 L164 53 L160 43 L150 39 L160 35Z"
+ fill="#8c9eff"/>
+
+<circle cx="31" cy="35" r="4" fill="#8cdeff"/>
+<circle cx="179" cy="91" r="4" fill="#8cdeff"/>
+
+<style>svg{overflow:visible}.agent-float{transform-box:fill-box;transform-origin:center;animation:agent-float 3.4s ease-in-out infinite}.eye{transform-box:fill-box;transform-origin:center;animation:agent-blink 4.4s infinite}@keyframes agent-float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}@keyframes agent-blink{0%,46%,52%,100%{transform:scaleY(1)}49%{transform:scaleY(.12)}}</style></svg>
