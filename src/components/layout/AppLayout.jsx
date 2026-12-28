@@ -115,7 +115,7 @@ export default function AppLayout({ children }) {
         <main id="main" tabIndex={-1} ref={main}>{children}</main>
       </div>
 
-      {pathname === '/dashboard' && <PomoWidget />}
+      <PomoWidget />
 
       <nav className="bottom-nav" aria-label="Main">
         {NAV.filter((item) => !item.secondary).map(({ to, label, short, icon: Icon, end }) => (

@@ -7,6 +7,7 @@ import { loadLesson } from '../services/offline.js';
 import { saveProgress } from '../services/progress.js';
 import { get, put, remove } from '../services/database.js';
 import Blocks from '../components/lesson/Blocks.jsx';
+import BukiLessonGuide from '../components/lesson/BukiLessonGuide.jsx';
 import { EmptyState, ErrorState, Loading, Tag } from '../components/ui/index.jsx';
 import NotFound from './NotFound.jsx';
 
@@ -141,6 +142,7 @@ export default function Lesson() {
         </header>
 
         <p className="objective"><strong>Objective.</strong> {lesson.objective}</p>
+        <BukiLessonGuide title={lesson.title} objective={lesson.objective} />
         <details className="toc-mobile">
           <summary>In this lesson</summary>
           {toc}

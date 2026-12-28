@@ -78,6 +78,19 @@ export default function Assistant() {
         </p>
       )}
 
+      <section className="byte-assistant-coach" aria-label="Byte prompt ideas">
+        <img src="/agents/byte.svg" alt="Byte, your AI study assistant" />
+        <div><p className="byte-assistant-kicker">BYTE’S QUICK START</p><h2>Choose a question to get started.</h2><p>Byte will add it to the question box below. You can edit it before sending.</p>
+          <div className="byte-assistant-prompts">
+            {[
+              `Explain “${lesson.title}” in simple words.`,
+              `Give me one practice question about “${lesson.title}”.`,
+              `What are the three most important ideas in “${lesson.title}”?`,
+            ].map((prompt) => <button type="button" key={prompt} onClick={() => { setQuestion(prompt); document.getElementById('question')?.focus(); }}>{prompt.startsWith('Explain') ? 'Explain simply' : prompt.startsWith('Give') ? 'Practice question' : 'Key ideas'}</button>)}
+          </div>
+        </div>
+      </section>
+
       <div className="row actions" role="group" aria-label="Quick actions">
         {ACTIONS.map(([action, label]) => (
           <button key={action} type="button" className="button" disabled={disabled} onClick={() => run(action, label)}>{label}</button>
