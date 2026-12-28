@@ -6,7 +6,7 @@ An offline-first learning platform. Learners download short courses, read lesson
 
 1. Unzip and push this folder to a GitHub repository (or run `npx vercel` inside it).
 2. In Vercel choose **Add New → Project** and import the repository. `vercel.json` already sets the framework, build command and output folder.
-3. Before deploying, create a Gemini API key at [Google AI Studio](https://aistudio.google.com/apikey). In Vercel, open the project’s **Settings → Environment Variables**, add `GEMINI_API_KEY` with the key as its value, and select **Production**, **Preview**, and **Development** as needed. Save it and redeploy. Keep the key server-side: do not add a `VITE_` prefix or commit it to GitHub. `GEMINI_MODEL` is optional (default `gemini-flash-latest`).
+3. Before deploying, create a Gemini API key at [Google AI Studio](https://aistudio.google.com/apikey). In Vercel, open the project’s **Settings → Environment Variables**, add `GEMINI_API_KEY` with the key as its value, and select **Production**, **Preview**, and **Development** as needed. Save it and redeploy. Keep the key server-side: do not add a `VITE_` prefix or commit it to GitHub. `GEMINI_MODEL` is optional (default `gemini-flash-latest`); `GEMINI_FALLBACK_MODEL` is an optional backup (default `gemini-flash-lite-latest`) used when the primary model is temporarily unavailable or rate-limited.
 
 Without a key everything else works and the assistant says it is not set up.
 

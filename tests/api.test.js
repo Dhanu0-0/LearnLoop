@@ -27,6 +27,21 @@ describe('/api/ai', () => {
     expect(res.body.text).toBe('A variable is a label.');
     expect(fetch.mock.calls[0][1].body).toContain('Variables and data types');
   });
+  it('falls back to Gemini Flash Lite when the primary model is temporarily busy', async () => {
+    vi.stubEnv('GEMINI_API_KEY', 'test-key');
+    vi.stubEnv('GEMINI_MODEL', 'gemini-flash-latest');
+    vi.stubEnv('GEMINI_FALLBACK_MODEL', 'gemini-flash-lite-latest');
+    const fetch = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ error: { message: 'busy' } }), { status: 503 }))
+      .mockResolvedValueOnce(Response.json({ candidates: [{ content: { parts: [{ text: 'Try this next step.' }] } }] }));
+    vi.stubGlobal('fetch', fetch);
+    const res = await call('POST', { action: 'simplify', lessonId: 'py-01' });
+    expect(res.statusCode).toBe(200);
+    expect(res.body.text).toBe('Try this next step.');
+    expect(res.body.model).toBe('gemini-flash-lite-latest');
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(fetch.mock.calls[1][0]).toContain('gemini-flash-lite-latest:generateContent');
+  });
   it('rejects unknown lessons, long questions and unusable quizzes', async () => {
     vi.stubEnv('GEMINI_API_KEY', 'test-key');
     vi.stubGlobal('fetch', reply('not json'));
