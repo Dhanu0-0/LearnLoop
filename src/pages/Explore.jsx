@@ -5,6 +5,7 @@ import { useStores } from '../hooks/index.js';
 import { filterCourses } from '../lib/filter.js';
 import DownloadControl, { AvailabilityTag } from '../components/course/DownloadControl.jsx';
 import { PageHeader } from '../components/ui/index.jsx';
+import Reveal from '../components/ui/Reveal.jsx';
 
 export default function Explore() {
   const courses = useCatalog();
@@ -57,7 +58,7 @@ export default function Explore() {
           <button type="button" className="button" onClick={() => setParams({}, { replace: true })}>Clear search and filters</button>
         </div>
       ) : (
-        <ul className="course-grid">
+        <Reveal><ul className="course-grid">
           {results.map((course) => (
             <li key={course.id} className="course-card">
               <img src={course.thumbnail} alt="" width="320" height="140" />
@@ -70,7 +71,7 @@ export default function Explore() {
               </div>
             </li>
           ))}
-        </ul>
+        </ul></Reveal>
       )}
     </div>
   );

@@ -5,7 +5,7 @@ export default {
   category: 'Security',
   level: 'Beginner',
   version: 1,
-  thumbnail: '/thumbnails/security.svg',
+  thumbnail: '/thumbnails/security.jpg',
   summary: 'See how a web page reaches your browser, what HTTPS protects and how to defend your accounts.',
   description:
     'You will follow a web request from the address bar to the server and back, learn what HTTPS does and does not guarantee, and practise recognising phishing. By the end you can judge whether a link or login page deserves your trust and set up safer accounts.',

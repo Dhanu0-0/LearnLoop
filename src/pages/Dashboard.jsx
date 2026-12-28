@@ -6,6 +6,9 @@ import { useStores } from '../hooks/index.js';
 import { courseProgress, formatDate, resumeTarget } from '../lib/learning.js';
 import DownloadControl from '../components/course/DownloadControl.jsx';
 import Stats from '../components/dashboard/Stats.jsx';
+import LearningInsights from '../components/dashboard/LearningInsights.jsx';
+import StudyCrew from '../components/dashboard/StudyCrew.jsx';
+import Reveal from '../components/ui/Reveal.jsx';
 import { Loading, Progress } from '../components/ui/index.jsx';
 
 export default function Dashboard() {
@@ -44,13 +47,14 @@ export default function Dashboard() {
         <p>{progress.length ? 'Pick up where you stopped.' : 'Choose a course, download it and study with or without a connection.'}</p>
         {companion && <p className="dashboard-companion">{companion} is here to help you keep your momentum.</p>}
       </header>
-      <Stats
+      <Reveal><Stats
         completed={progress.filter((item) => item.completed).length}
         lessons={courses.reduce((sum, course) => sum + course.lessonCount, 0)}
         quizzes={attempts.length}
         saved={saved.length}
         courses={courses.length}
-      />
+      /></Reveal>
+      <Reveal><LearningInsights progress={progress} attempts={attempts} /></Reveal>
       <div className="dashboard">
         <div className="stack">
           <section className="resume" aria-labelledby="resume-title">
@@ -127,6 +131,7 @@ export default function Dashboard() {
               </ul>
             )}
           </section>
+          <Reveal><StudyCrew /></Reveal>
           <section aria-labelledby="activity-title">
             <h2 id="activity-title">Recent activity</h2>
             {activity.length === 0 && <p className="muted">Nothing yet.</p>}

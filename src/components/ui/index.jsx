@@ -18,21 +18,17 @@ export function PageHeader({ title, description, children }) {
 export function Loading({ label = 'Loading', fullScreen = false }) {
   if (fullScreen) return (
     <main className="startup-screen" aria-live="polite">
+      <div className="startup-halo startup-halo-a" aria-hidden="true" /><div className="startup-halo startup-halo-b" aria-hidden="true" />
       <div className="startup-card">
-        <Mark size={58} />
-        <span className="startup-orbit" aria-hidden="true" />
-        <h1>LearnLoop</h1>
+        <div className="startup-mascots" aria-hidden="true"><img src="/agents/pomo.svg" alt="" /><img src="/agents/buki.svg" alt="" /><img src="/agents/byte.svg" alt="" /></div>
+        <div className="startup-brand"><Mark size={42} /><h1>LearnLoop</h1></div>
         <p>{label}</p>
-        <LoaderCircle size={22} className="spin startup-spinner" aria-hidden="true" />
+        <div className="startup-progress" role="presentation"><span /></div>
+        <span className="startup-caption">ONE MOMENT · YOUR NEXT STEP IS LOADING</span>
       </div>
     </main>
   );
-  return (
-    <p className="loading" role="status">
-      <LoaderCircle size={18} className="spin" aria-hidden="true" />
-      {label}
-    </p>
-  );
+  return <p className="loading" role="status"><LoaderCircle size={18} className="spin" aria-hidden="true" />{label}</p>;
 }
 
 export function EmptyState({ title, message, to, action }) {

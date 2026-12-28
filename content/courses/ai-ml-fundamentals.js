@@ -5,7 +5,7 @@ export default {
   category: 'AI & Data',
   level: 'Beginner',
   version: 1,
-  thumbnail: '/thumbnails/ml.svg',
+  thumbnail: '/thumbnails/ml.jpg',
   summary: 'Understand what machine learning is, how models learn from data and how they are tested.',
   description:
     'You will separate artificial intelligence from machine learning, compare supervised and unsupervised learning, and see why a model must be tested on data it has never seen. By the end you can describe a simple ML project and spot an evaluation that is too good to be true.',

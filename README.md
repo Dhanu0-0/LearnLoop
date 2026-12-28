@@ -10,6 +10,18 @@ An offline-first learning platform. Learners download short courses, read lesson
 
 Without a key everything else works and the assistant says it is not set up.
 
+## Sign in and guest access
+
+The public landing page has one entry action. Learners can use **Continue as guest** to open the dashboard with progress saved locally in that browser, or sign in with Google. Google sign-in uses a Vercel serverless endpoint to verify the Google credential and sets a short lived, HTTP-only session cookie. Course progress remains in local browser storage; the app does not currently sync learner data between devices.
+
+To enable Google sign-in, create a Web OAuth client ID in Google Cloud Console and add the authorized JavaScript origin for your deployment (for example, `https://learn-loop-theta.vercel.app`). Set these Vercel environment variables for Production, Preview, and Development:
+
+- `VITE_GOOGLE_CLIENT_ID` — the public Web OAuth client ID used by the sign-in button.
+- `GOOGLE_CLIENT_ID` — the same client ID, used by the server to verify credentials.
+- `AUTH_SECRET` — a private random string with at least 32 characters. Keep it server-side.
+
+For local work, add the same values to `.env.local`. Google sign-in needs the serverless API routes available; guest access works without Google setup.
+
 ## Run on Windows
 
 Double-click `start-windows.bat`, then use http://localhost:4173 in Chrome or Edge. Keep its window open while you use the app.

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { BookOpen, Compass, Download, House, MessageSquareText, PanelLeft, Settings, Wifi, WifiOff } from 'lucide-react';
+import { BookOpen, Compass, Download, House, LogOut, MessageSquareText, PanelLeft, Settings, Wifi, WifiOff } from 'lucide-react';
 import { useConnection } from '../../hooks/index.js';
 import { probe } from '../../services/connection.js';
 import Mark from '../brand/Mark.jsx';
 import { useServiceWorker } from '../../hooks/useServiceWorker.js';
+import { useAuth } from '../../app/App.jsx';
 
 const NAV = [
   { to: '/dashboard', label: 'Dashboard', icon: House, end: true },
@@ -17,7 +18,7 @@ const NAV = [
 
 function Logo() {
   return (
-    <Link to="/" className="logo">
+    <Link to="/dashboard" className="logo">
       <Mark size={32} />
       <span>Learn<b>Loop</b></span>
     </Link>
@@ -52,6 +53,7 @@ function ConnectionToast() {
 
 export default function AppLayout({ children }) {
   const [collapsed, setCollapsed] = useState(false);
+  const auth = useAuth();
   const { online, serverDown } = useConnection();
   const { updateReady, applyUpdate } = useServiceWorker();
   const { pathname } = useLocation();
@@ -81,6 +83,7 @@ export default function AppLayout({ children }) {
           ))}
         </nav>
         <p className="sidebar-note">Progress is saved on this device.</p>
+        <button type="button" className="logout-button" onClick={auth.logout}><LogOut size={17} aria-hidden="true" /><span>Log out</span></button>
       </aside>
 
       <div className="content">
@@ -90,7 +93,9 @@ export default function AppLayout({ children }) {
             <PanelLeft size={18} />
           </button>
           <div className="topbar-end">
+            {auth.user?.type === 'google' && <span className="user-chip">{auth.user.picture && <img src={auth.user.picture} alt="" />}<span>{auth.user.name}</span></span>}
             <ConnectionStatus />
+            <button type="button" className="icon-button logout-mobile" onClick={auth.logout} aria-label="Log out" title="Log out"><LogOut size={17} aria-hidden="true" /></button>
             {NAV.filter((item) => item.secondary).map(({ to, label, icon: Icon }) => (
               <NavLink key={to} to={to} className="icon-button mobile-only" aria-label={label}>
                 <Icon size={18} />

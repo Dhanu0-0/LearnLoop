@@ -5,7 +5,7 @@ export default {
   category: 'Programming',
   level: 'Beginner',
   version: 1,
-  thumbnail: '/thumbnails/python.svg',
+  thumbnail: '/thumbnails/python.jpg',
   summary: 'Write small Python programs using variables, decisions, loops, functions and collections.',
   description:
     'You will learn how Python stores values, how a program makes decisions and repeats work, and how to organise code into functions that operate on lists and dictionaries. By the end you can read and write short scripts such as a grade calculator or a word counter.',
