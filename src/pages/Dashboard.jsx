@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useCatalog } from '../app/App.jsx';
@@ -7,15 +6,12 @@ import { courseProgress, formatDate, resumeTarget } from '../lib/learning.js';
 import DownloadControl from '../components/course/DownloadControl.jsx';
 import Stats from '../components/dashboard/Stats.jsx';
 import LearningInsights from '../components/dashboard/LearningInsights.jsx';
-import StudyCrew from '../components/dashboard/StudyCrew.jsx';
+import AgentMoments from '../components/dashboard/AgentMoments.jsx';
 import Reveal from '../components/ui/Reveal.jsx';
 import { Loading, Progress } from '../components/ui/index.jsx';
 
 export default function Dashboard() {
   const courses = useCatalog();
-  const [companion] = useState(() => {
-    try { return ({ pomo: 'Pomo', buki: 'Buki', byte: 'Byte' })[sessionStorage.getItem('learnloop-agent')] || ''; } catch { return ''; }
-  });
   const data = useStores('progress', 'attempts', 'drafts', 'downloads');
   if (!data) return <Loading />;
   if (data.error) throw data.error;
@@ -40,12 +36,12 @@ export default function Dashboard() {
     .slice(0, 5);
 
   return (
-    <div className="page">
+    <div className="page dashboard-page">
       <header className="hero">
-        <p className="eyebrow">{new Intl.DateTimeFormat(undefined, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())}</p>
-        <h1>{progress.length ? 'Welcome back' : 'Welcome to LearnLoop'}</h1>
-        <p>{progress.length ? 'Pick up where you stopped.' : 'Choose a course, download it and study with or without a connection.'}</p>
-        {companion && <p className="dashboard-companion">{companion} is here to help you keep your momentum.</p>}
+        <div><p className="eyebrow">{new Intl.DateTimeFormat(undefined, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())}</p>
+          <h1>{progress.length ? 'Welcome back' : 'Welcome to LearnLoop'}</h1>
+          <p>{progress.length ? 'Pick up where you stopped.' : 'A clear next step is all you need to get moving.'}</p>
+        </div><span className="dashboard-hero-mark"><span>LL</span><small>YOUR LEARNING SPACE</small></span>
       </header>
       <Reveal><Stats
         completed={progress.filter((item) => item.completed).length}
@@ -55,6 +51,7 @@ export default function Dashboard() {
         courses={courses.length}
       /></Reveal>
       <Reveal><LearningInsights progress={progress} attempts={attempts} /></Reveal>
+      <AgentMoments />
       <div className="dashboard">
         <div className="stack">
           <section className="resume" aria-labelledby="resume-title">
@@ -131,7 +128,6 @@ export default function Dashboard() {
               </ul>
             )}
           </section>
-          <Reveal><StudyCrew /></Reveal>
           <section aria-labelledby="activity-title">
             <h2 id="activity-title">Recent activity</h2>
             {activity.length === 0 && <p className="muted">Nothing yet.</p>}

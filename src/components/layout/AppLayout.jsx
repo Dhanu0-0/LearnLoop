@@ -6,6 +6,7 @@ import { probe } from '../../services/connection.js';
 import Mark from '../brand/Mark.jsx';
 import { useServiceWorker } from '../../hooks/useServiceWorker.js';
 import { useAuth } from '../../app/App.jsx';
+import PomoWidget from '../dashboard/PomoWidget.jsx';
 
 const NAV = [
   { to: '/dashboard', label: 'Dashboard', icon: House, end: true },
@@ -113,6 +114,8 @@ export default function AppLayout({ children }) {
         )}
         <main id="main" tabIndex={-1} ref={main}>{children}</main>
       </div>
+
+      {pathname === '/dashboard' && <PomoWidget />}
 
       <nav className="bottom-nav" aria-label="Main">
         {NAV.filter((item) => !item.secondary).map(({ to, label, short, icon: Icon, end }) => (
