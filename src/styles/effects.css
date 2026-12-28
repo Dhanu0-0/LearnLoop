@@ -1,0 +1,34 @@
+/* Calm, responsive visual layer. Keep the content surfaces readable and motion optional. */
+:root { --lift: 0 4px 16px rgb(32 27 64 / .06); }
+:root[data-theme='dark'] { --lift: 0 4px 16px rgb(0 0 0 / .18); }
+
+.hero { margin-bottom: var(--s5); }
+.hero h1 { font-size: clamp(30px, 4.5vw, 44px); letter-spacing: -.03em; }
+.stats { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); margin: 0 0 var(--s6); }
+.stats li { min-width: 0; padding: var(--s4) var(--s5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); }
+.stats svg { color: var(--link); vertical-align: middle; }
+.stats p { margin: var(--s2) 0 0; color: var(--muted); }
+.stats strong { font-size: 28px; color: var(--text); font-variant-numeric: tabular-nums; }
+.stats span { font-size: 13px; color: var(--muted); }
+.resume, .panel { box-shadow: var(--lift); }
+.course-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: var(--s5); }
+.course-card { min-width: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); }
+.course-card img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; }
+.course-card-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); padding: var(--s5); }
+.course-card h2 { margin: 0; font-size: 19px; }
+.course-card h2 a { color: var(--text); text-decoration: none; }
+.course-card h2 a:hover { color: var(--link); text-decoration: underline; }
+.course-card p { margin: 0; }
+.course-card .download-control { margin-top: auto; padding-top: var(--s3); align-self: stretch; }
+.flow { background: var(--surface); border-color: var(--border); box-shadow: var(--lift); }
+.button, .chip, .nav-link, .course-card { transition: border-color .18s ease, background-color .18s ease, color .18s ease; }
+.course-card:hover { border-color: var(--secondary); }
+@media (max-width: 767px) {
+  .stats { gap: var(--s2); }
+  .stats li { padding: var(--s3); }
+  .stats strong { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
